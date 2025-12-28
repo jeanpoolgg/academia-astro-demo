@@ -1,0 +1,58 @@
+---
+import "@picocss/pico/css/pico.min.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>Astro + Pico</strong></li>
+        </ul>
+      </nav>
+
+      <hgroup>
+        <p>Simple site built with Astro + Pico.css</p>
+      </hgroup>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="container">
+      <small> Built with ❤️ using Astro & Pico.css </small>
+    </footer>
+  </body>
+</html>
+
+<style>
+  article {
+    text-align: center;
+  }
+
+  article img {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: var(--pico-border-radius);
+  }
+
+  button {
+    width: fit-content;
+    margin: 0 auto;
+  }
+</style>
