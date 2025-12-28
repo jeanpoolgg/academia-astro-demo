@@ -6,14 +6,37 @@ interface Props {
 const { urls } = Astro.props;
 ---
 
-<div>
-  {
-    urls.map((dogImageUrl: string) => (
-      <img
-        src={dogImageUrl}
-        style="max-width: 400px; height: auto;"
-        alt="Random dog image"
-      />
-    ))
+<main class="container">
+  <section>
+    <h2>🐶 Random Dogs</h2>
+
+    <div class="grid">
+      {
+        urls.map((dogImageUrl: string) => (
+          <figure>
+            <img src={dogImageUrl} alt="Random dog image" loading="lazy" />
+            <figcaption>Good dog 🐾</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+</main>
+
+<style>
+  figure {
+    margin: 0;
+    text-align: center;
   }
-</div>
+
+  img {
+    max-width: 100%;
+    border-radius: var(--pico-border-radius);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+</style>

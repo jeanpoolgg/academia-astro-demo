@@ -1,11 +1,15 @@
 ---
 import DogPics from "../components/DogPics.astro";
-const title = "Hello World !";
+
+const title = "Hello World!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/280000/velka/not-found-image-15383864787lu.jpg";
+
 const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
 const response = await res.json();
-const dogImageUrls = response.message ?? imageError;
+const dogImageUrls = response.message ?? [imageError];
+
+import "@picocss/pico/css/pico.min.css";
 ---
 
 <html lang="en">
@@ -14,23 +18,42 @@ const dogImageUrls = response.message ?? imageError;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <title>{title}</title>
   </head>
-  <body>
-    <h1>{title}</h1>
-    <DogPics urls={dogImageUrls} />
-    <div>
-      <button id="cat-image-button">Get Cat Image</button>
-    </div>
 
-    <div>
-      <img
-        id="cat-image"
-        src=""
-        style="max-width: 400px; height: auto;"
-        alt="Random cat image"
-      />
-    </div>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>Astro + Pico</strong></li>
+        </ul>
+      </nav>
+
+      <hgroup>
+        <h1>{title}</h1>
+        <p>Simple demo usando Astro + Pico.css</p>
+      </hgroup>
+    </header>
+
+    <main class="container">
+      <section>
+        <DogPics urls={dogImageUrls} />
+      </section>
+
+      <section>
+        <h2>🐱 Random Cat</h2>
+
+        <article>
+          <button id="cat-image-button"> Get Cat Image </button>
+
+          <img id="cat-image" src="" alt="Random cat image" loading="lazy" />
+        </article>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small> Built with ❤️ using Astro & Pico.css </small>
+    </footer>
   </body>
 </html>
 
@@ -38,3 +61,20 @@ const dogImageUrls = response.message ?? imageError;
   import { setupCatFactButton } from "./cat.ts";
   setupCatFactButton();
 </script>
+
+<style>
+  article {
+    text-align: center;
+  }
+
+  article img {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: var(--pico-border-radius);
+  }
+
+  button {
+    width: fit-content;
+    margin: 0 auto;
+  }
+</style>
