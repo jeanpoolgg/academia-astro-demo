@@ -1,0 +1,19 @@
+---
+interface Props {
+  urls: string[];
+}
+
+const { urls } = Astro.props;
+---
+
+<div>
+  {
+    urls.map((dogImageUrl: string) => (
+      <img
+        src={dogImageUrl}
+        style="max-width: 400px; height: auto;"
+        alt="Random dog image"
+      />
+    ))
+  }
+</div>
