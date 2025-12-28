@@ -1,10 +1,10 @@
 ---
 const title = "Hello World !";
-const imageError = "https://www.publicdomainpictures.net/pictures/280000/velka/not-found-image-15383864787lu.jpg";
-const res = await fetch("https://dog.ceo/api/breeds/image/random");
+const imageError =
+  "https://www.publicdomainpictures.net/pictures/280000/velka/not-found-image-15383864787lu.jpg";
+const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
 const response = await res.json();
-const dogImageUrl = response.message ?? imageError;
-
+const dogImageUrls = response.message ?? imageError;
 ---
 
 <html lang="en">
@@ -17,19 +17,33 @@ const dogImageUrl = response.message ?? imageError;
   </head>
   <body>
     <h1>{title}</h1>
-	<img src={dogImageUrl} alt="Random dog image" style="max-width: 300px; height: auto;"/>
+    <div>
+      {
+		dogImageUrls.map((dogImageUrl: string) => (
+			<img
+				src={dogImageUrl}
+				style="max-width: 400px; height: auto;"
+				alt="Random dog image"
+			/>
+		))
+	  }
+    </div>
+    <div>
+      <button id="cat-image-button">Get Cat Image</button>
+    </div>
 
-	<div>
-		<button id="cat-image-button">Get Cat Image</button>
-	</div>
-
-	<div>
-		<img id="cat-image" src="" style="max-width: 400px; height: auto;"  alt="Random cat image">
-	</div>
+    <div>
+      <img
+        id="cat-image"
+        src=""
+        style="max-width: 400px; height: auto;"
+        alt="Random cat image"
+      />
+    </div>
   </body>
 </html>
 
 <script>
-    import { setupCatFactButton } from './cat.ts';
-    setupCatFactButton();
+  import { setupCatFactButton } from "./cat.ts";
+  setupCatFactButton();
 </script>
